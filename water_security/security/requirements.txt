@@ -1,7 +1,0 @@
-# Attacker-side dependencies (Kali). Install:
-#   pip install -r requirements.txt --break-system-packages
-# plus the system tools: dsniff (arpspoof), nmap, tcpdump, and
-#   build-essential + libnetfilter-queue-dev   (for netfilterqueue)
-pymodbus>=3.0
-scapy>=2.5
-netfilterqueue>=1.1
