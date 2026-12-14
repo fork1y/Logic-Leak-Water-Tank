@@ -1,0 +1,37 @@
+<!--
+  LogicLeak — Wazuh local rules for the water-tank controller.
+  Place in the Wazuh manager at:
+    /var/ossec/etc/rules/local_rules.xml
+  then restart: sudo systemctl restart wazuh-manager
+
+  These fire on the controller's own audit log, which records every Modbus
+  write (block_addr / value). The controller ships that log to Wazuh via the
+  agent (see ossec.conf.snippet). Detects Attack 1 (command injection).
+-->
+<group name="logicleak,ics,modbus,">
+
+  <!-- Any write to a command coil (addr 0=INLET, 1=OUTLET, 2=MODE_MANUAL) -->
+  <rule id="100101" level="12">
+    <decoded_as>json</decoded_as>
+    <field name="event">WRITE</field>
+    <field name="block">coil</field>
+    <description>LogicLeak: Modbus command-coil write (possible command injection)</description>
+    <mitre>
+      <id>T0855</id>
+      <id>T0858</id>
+      <id>T0831</id>
+    </mitre>
+  </rule>
+
+  <!-- Specifically a switch into MANUAL mode -->
+  <rule id="100102" level="12">
+    <if_sid>100101</if_sid>
+    <field name="block_addr">2</field>
+    <field name="value">True</field>
+    <description>LogicLeak: controller forced into MANUAL mode via Modbus</description>
+    <mitre>
+      <id>T0858</id>
+    </mitre>
+  </rule>
+
+</group>
