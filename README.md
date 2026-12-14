@@ -2,8 +2,6 @@
 
 [![Demo video](https://img.shields.io/badge/▶%20Demo-YouTube-red)](https://youtu.be/J6NLlCS9maI)
 
-A small-scale, networked ICS security testbed. Senior project, Computer Engineering, Cal Poly Pomona (EGR 4830).
-
 ## Overview
 This project recreates the behavior of a real industrial process-control environment at a benchtop scale. A Raspberry Pi 4 reads the water level in a tank and drives two DC pumps to keep that level within a target range, moving water between a reservoir and the main tank. On top of this physical process sits a SCADA stack (Modbus TCP + Mango Automation + an HMI dashboard).
 
@@ -91,8 +89,7 @@ sudo python3 -m src.main             # start controller (port 502 needs root)
 ## Demo
 ▶ **Water tank demo:** https://youtu.be/J6NLlCS9maI
 
-## Credits
-- **Author:** Yen Nguyen
+## Acknowledgments
 - **Advisor:** Prof. Valerio Formicola
 - **Institution:** California State Polytechnic University, Pomona — Electrical & Computer Engineering (EGR 4830, Senior Project)
 
@@ -100,3 +97,4 @@ Built for education and research on an isolated testbed. The attacks here are de
 
 ## References
 Modbus/TCP Security (TLS); MITRE ATT&CK for ICS; NIST SP 800-82 Rev. 3; the Oldsmar (2021) and CISA IRGC/PLC (2023) water-sector incidents; and Stuxnet as the classic falsified-process-view case. Full citations are in the project's executive summary.
+
