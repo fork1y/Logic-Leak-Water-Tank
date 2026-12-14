@@ -1,0 +1,27 @@
+# LogicLeak — Suricata rules for Modbus command writes.
+# Place at /etc/suricata/rules/modbus.rules and reference it from
+# suricata.yaml (rule-files:). Reload: sudo suricatasc -c reload-rules
+#
+# Passive IDS: log the write and the attacker's SOURCE IP (which the host
+# audit log cannot see). Catches Attack 1 on the wire.
+#
+# Modbus function codes:  05 = write single coil, 0F = write multiple coils
+# Payload offset 7 in the Modbus/TCP ADU is the function code byte.
+
+alert tcp any any -> 192.168.50.20 502 (msg:"LogicLeak Modbus write single coil (FC05)"; \
+    flow:to_server,established; content:"|05|"; offset:7; depth:1; \
+    sid:1000002; rev:1; metadata:mitre T0855;)
+
+alert tcp any any -> 192.168.50.20 502 (msg:"LogicLeak Modbus write multiple coils (FC0F)"; \
+    flow:to_server,established; content:"|0F|"; offset:7; depth:1; \
+    sid:1000003; rev:1; metadata:mitre T0855;)
+
+# ---------------------------------------------------------------------------
+# INLINE IPS variant (NFQUEUE): change the two rules above from `alert` to
+# `drop` and run Suricata inline so the malicious write never reaches the Pi:
+#
+#   sudo iptables -I FORWARD -p tcp --dport 502 -j NFQUEUE --queue-num 0
+#   sudo suricata -q 0 -c /etc/suricata/suricata.yaml
+#
+# Trade-off demonstrated in the report: a `drop` rule also blocks the
+# legitimate recovery write (restore.py), so recovery needs the IPS offline.
